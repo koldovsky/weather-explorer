@@ -2,25 +2,64 @@ import { Suspense } from "react";
 import { Header } from "@/components/shell/Header";
 import { Footer } from "@/components/shell/Footer";
 import { CitySearch } from "@/components/search/CitySearch";
+import { ForecastPanel } from "@/components/forecast/ForecastPanel";
 import { t } from "@/lib/i18n";
 
-export default function Home() {
+type SearchParams = Promise<{ lat?: string; lon?: string; name?: string }>;
+
+function parseLocation(params: { lat?: string; lon?: string; name?: string }) {
+  if (!params.lat || !params.lon) return null;
+  const lat = Number(params.lat);
+  const lon = Number(params.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  return { lat, lon, name: params.name ?? "" };
+}
+
+export default async function Home(props: { searchParams: SearchParams }) {
+  const searchParams = await props.searchParams;
+  const location = parseLocation(searchParams);
+
   return (
     <>
       <Header />
       <main className="flex flex-1 flex-col">
-        <section className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
-          <h1 className="max-w-2xl text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-            {t.heroTitle}
-          </h1>
-          <p className="mt-4 max-w-xl text-balance text-base text-ink-subtle sm:text-lg">
-            {t.heroSubtitle}
-          </p>
-          <div className="mt-10 w-full max-w-[520px]">
+        <section
+          className={`mx-auto flex w-full max-w-[1100px] flex-1 flex-col px-4 sm:px-6 ${
+            location
+              ? "pt-10 pb-16"
+              : "items-center justify-center py-16 text-center"
+          }`}
+        >
+          {!location && (
+            <>
+              <h1 className="max-w-2xl text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+                {t.heroTitle}
+              </h1>
+              <p className="mt-4 max-w-xl text-balance text-base text-ink-subtle sm:text-lg">
+                {t.heroSubtitle}
+              </p>
+            </>
+          )}
+          <div
+            className={`${
+              location
+                ? "w-full max-w-[520px]"
+                : "mt-10 w-full max-w-[520px]"
+            }`}
+          >
             <Suspense fallback={<SearchFallback />}>
               <CitySearch />
             </Suspense>
           </div>
+          {location && (
+            <Suspense fallback={<ForecastFallback />}>
+              <ForecastPanel
+                lat={location.lat}
+                lon={location.lon}
+                name={location.name}
+              />
+            </Suspense>
+          )}
         </section>
       </main>
       <Footer />
@@ -31,5 +70,18 @@ export default function Home() {
 function SearchFallback() {
   return (
     <div className="h-12 w-full rounded-xl border border-hairline bg-surface-1" />
+  );
+}
+
+function ForecastFallback() {
+  return (
+    <section className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+      {Array.from({ length: 7 }).map((_, i) => (
+        <div
+          key={i}
+          className="h-32 rounded-xl border border-hairline bg-surface-1 animate-pulse"
+        />
+      ))}
+    </section>
   );
 }

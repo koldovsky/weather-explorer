@@ -27,8 +27,8 @@ Last updated: 2026-05-12 23:20 (Kyiv)
 
 ## Next 1-2 tasks
 
-- [ ] Phase 6: capability `forecast` (Open-Meteo forecast API + Recharts hourly chart)
-- [ ] Phase 6: capability `map` (Leaflet + OSM, client-only, attribution) — can run in parallel worktree
+- [ ] Phase 6: capability `map` (Leaflet + OSM, client-only, attribution)
+- [ ] Phase 6: capability `comfort-score` (pure function + Vitest)
 
 ## Blockers
 
