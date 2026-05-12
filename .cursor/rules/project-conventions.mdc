@@ -1,0 +1,78 @@
+---
+description: DOU Day 2026 Weather Explorer — global project conventions
+alwaysApply: true
+---
+
+# Project conventions
+
+This is a Next.js 16 + Tailwind 4 + shadcn/ui workshop demo. All rules below
+apply to **every** file unless overridden by a more specific rule.
+
+## Read first
+
+Before any substantive change, read `AGENTS.md` at the project root. It points
+to current-state, journal, PRD, capability plan, specs, ADRs, DESIGN.md.
+
+## Language
+
+- All product UI strings — Ukrainian first, English as fallback for technical labels
+- Code (identifiers, comments, commit messages, PR titles) — **English**
+- Documentation in `docs/` may be Ukrainian or English; PRD is bilingual where helpful
+
+## TypeScript
+
+- `strict: true` in `tsconfig.json` — never weaken
+- No implicit `any`. Prefer `unknown` + Zod parse over type assertions
+- Public functions in `lib/` MUST have explicit return types
+- Schemas in `lib/weather/schemas.ts` are the single source of truth; do not
+  duplicate Open-Meteo shapes inline in components
+
+## Imports
+
+- Path alias `@/*` only; no `../../..` walking out of feature folders
+- Within `app/<route>/`, prefer local `_components/` over deep cross-feature imports
+
+## Components
+
+- `"use client"` only when needed (browser APIs, event handlers, state hooks)
+- Server Components by default — fetch in Server Components, pass typed data
+  down to clients
+- shadcn primitives in `components/ui/` stay thin; project components live in
+  `components/<feature>/` or `app/<route>/_components/`
+
+## Styling
+
+- Tailwind utilities first; CSS Modules only for animations or complex selectors
+- No inline `style={...}` unless dynamic value (e.g. `style={{ ['--x']: pct }}`)
+- Follow DESIGN.md spacing scale (after Phase 4) — do not invent values
+
+## Testing
+
+- Vitest for pure functions in `lib/` (run via `npm test` after Phase 6)
+- One file per module, `*.test.ts` next to source
+- No mocks of Open-Meteo — use real responses captured into fixtures
+
+## Verification gates before commit
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm test
+npm run build
+```
+
+Plus browser verify via `chrome-devtools` MCP if the change is user-visible.
+
+## OpenSpec lifecycle
+
+Use `/opsx:explore` → `/opsx:propose` → `/opsx:apply` → `/opsx:archive`.
+Branch names: `YYYY-MM-DD-add-<capability>`. One capability = one PR.
+Validate before archive: `npx @fission-ai/openspec validate --all --strict`.
+
+## Journal
+
+End every session with:
+
+1. Update `docs/current-state.md` (Phase / Done / Next / Blockers)
+2. Append a dated block to `docs/workshop-journal.md`
+3. Commit with conventional-commit message

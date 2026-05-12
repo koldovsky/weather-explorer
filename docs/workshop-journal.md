@@ -1,0 +1,101 @@
+# Workshop Journal — DOU Day 2026 Weather Explorer
+
+Append-only chronicle of every fase / capability we ship. Latest entries at the
+**bottom**. Each entry: timestamp, phase, commands actually run, files touched,
+PR link, lessons. This file is the source from which the workshop slides will
+be backported (`pages/practice/04-demo-walkthrough.md` in the slides repo).
+
+Format per entry:
+
+```
+## YYYY-MM-DD HH:MM (Phase N — short title)
+
+- Why: ...
+- Commands: ...
+- Files: ...
+- PR: ...
+- Recording: ...
+- Lessons: ...
+```
+
+---
+
+## 2026-05-12 22:54 (Phase 0a — Cursor + model config)
+
+- Why: pre-conditions for agentic workflow, set up once outside git
+- Decisions:
+  - **Privacy Mode: ON** in Cursor settings (opt-out of training)
+  - Models: Claude 4.6 Opus for planning, Claude 4.6 Sonnet / GPT-5.2-codex for apply
+  - Reasoning effort: high
+  - Auto-run allow-list: `npm`, `npx`, `git`, `gh`, `vercel`
+  - Active plugins: Vercel (already), context7 (provides MCP via plugin too)
+- Note: this step is not committed; it's documented here for reproducibility
+- Lessons: AI hallucinates less when scaffolding is deterministic. The very
+  first investment is in **agent permission boundaries** and **fresh-doc
+  channels**, not in code
+
+## 2026-05-12 22:54 (Phase 0b — Deterministic bootstrap)
+
+- Why: pin a known, reproducible foundation. AI never invents file structure
+- Commands:
+  ```bash
+  npx --yes create-next-app@latest 2026-dou-day-workshop-project \
+    --typescript --app --tailwind --eslint \
+    --no-src-dir --import-alias "@/*" --use-npm --yes
+  npx --yes shadcn@latest init -d -y
+  npx --yes @fission-ai/openspec@latest init --tools cursor,claude
+  ```
+- Files (highlights):
+  - `package.json` — Next 16.2.6, React 19.2.4, Tailwind 4
+  - `AGENTS.md` — Next.js 16 guardrail (default from create-next-app)
+  - `CLAUDE.md` — `@AGENTS.md` pointer (default)
+  - `.cursor/skills/` and `.claude/skills/` — 4 OpenSpec lifecycle skills each
+  - `.cursor/commands/opsx-{explore,propose,apply,archive}.md`
+  - `components/ui/button.tsx`, `lib/utils.ts` (shadcn baseline)
+- Commit: `d4e8923 chore: scaffolding (next 16.2 + react 19.2 + tailwind 4 + shadcn + openspec)`
+- Lessons:
+  - Next.js 16 ships AGENTS.md by default — anti-stale-knowledge prompt baked in
+  - shadcn CLI no longer takes `--base-color` flag; use `-d` defaults + `init -y`
+  - OpenSpec npm name is `@fission-ai/openspec`, not `@openspec/cli`
+  - `--tools cursor,claude` ensures slash-commands are written to both IDE folders
+
+## 2026-05-12 23:00 (Phase 1 — MCP + skills + codebase intel)
+
+- Why: open three channels (fresh docs, browser, deploy) and seed rule corpora
+- Commands:
+  ```bash
+  npx --yes skills@latest add vercel-labs/agent-skills -a cursor -y
+  npx --yes skills@latest add JuliusBrussee/caveman -a cursor -y
+  npx --yes fallow@latest --format json > docs/architecture/fallow-baseline.json
+  ```
+- Files:
+  - `.cursor/mcp.json` + `.mcp.json` — shared MCP contract (context7, chrome-devtools)
+  - `.agents/skills/vercel-react-best-practices/` + 6 other Vercel packs
+  - `.agents/skills/caveman/` + 6 caveman variants
+  - `skills-lock.json` — pinned skill versions
+  - `docs/architecture/fallow-baseline.json` — pre-feature baseline metrics
+- Lessons:
+  - Skills CLI installs to `.agents/skills/` (universal), not `.cursor/skills/`
+    even with `-a cursor`. Cursor still reads them because `AGENTS.md` documents
+    both locations
+  - Vercel MCP comes from the Cursor plugin (no need to list in `.cursor/mcp.json`)
+  - `fallow --format json` (not `--json`) for machine-readable output
+  - Baseline shows 25% dead code already — that's the just-scaffolded shadcn button
+    and utils, expected. Will drop as we use them in capabilities
+- Commit: `feat(phase-1): MCP contract + skills + fallow baseline`
+
+## 2026-05-12 23:01 (Phase 2 — AGENTS.md + journals)
+
+- Why: AGENTS.md is the compiler-grade contract; without it, downstream phases
+  enforce nothing. Journals make state visible across sessions
+- Files:
+  - `AGENTS.md` — extended Next.js default with handoff protocol, import
+    boundaries, DoD per capability, verification gates, MCP contract, skill
+    locations, privacy & cost rules
+  - `docs/current-state.md` — live state, "where are we now" memory bank
+  - `docs/workshop-journal.md` — this file, append-only history
+- Lessons:
+  - Keep the BEGIN/END `nextjs-agent-rules` marker block from create-next-app —
+    Next.js 16 docs reference it for auto-injection on future upgrades
+  - The handoff protocol is the only step that scales to multi-session agentic
+    work; without it every new session spends ~30 min re-discovering state
