@@ -1,0 +1,180 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      120% 80% at 50% -10%,
+      var(--accent, #5e6ad2) 0%,
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--canvas) 0%, var(--canvas) 100%);
+  opacity: 0.55;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.sun {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd28a 0%, rgba(255, 210, 138, 0.0) 70%);
+  filter: blur(2px);
+  animation: pulse 12s ease-in-out infinite;
+}
+
+.moon {
+  position: absolute;
+  top: 6%;
+  right: 8%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #e8eaee 0%,
+    #b9bdc6 70%,
+    transparent 100%
+  );
+  box-shadow: 0 0 32px rgba(200, 210, 255, 0.18);
+}
+
+.cloud {
+  position: absolute;
+  width: 280px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 80px;
+  animation: drift 35s linear infinite;
+}
+
+.cloudA { top: 12%; left: -10%; }
+.cloudB { top: 22%; left: -30%; animation-duration: 55s; opacity: 0.8; }
+.cloudC { top: 8%; left: -50%; animation-duration: 80s; opacity: 0.5; }
+
+.rain {
+  background-image: repeating-linear-gradient(
+    100deg,
+    rgba(200, 220, 255, 0.18) 0px,
+    rgba(200, 220, 255, 0.18) 1px,
+    transparent 2px,
+    transparent 14px
+  );
+  animation: rain 0.9s linear infinite;
+}
+
+.snow {
+  background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.7) 1.5px,
+      transparent 2px
+    );
+  background-size: 40px 40px;
+  animation: snow 14s linear infinite;
+  opacity: 0.55;
+}
+
+.fogBand {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  height: 90px;
+  background: linear-gradient(
+    90deg,
+    rgba(200, 210, 230, 0) 0%,
+    rgba(200, 210, 230, 0.25) 50%,
+    rgba(200, 210, 230, 0) 100%
+  );
+  filter: blur(8px);
+  animation: drift 60s linear infinite;
+}
+
+.fogA { top: 28%; }
+.fogB { top: 46%; animation-duration: 90s; opacity: 0.6; }
+
+.flash {
+  background: rgba(180, 200, 255, 0);
+  animation: flash 7s ease-in-out infinite;
+}
+
+.stars {
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(255, 255, 255, 0.7) 1px, transparent 1.5px),
+    radial-gradient(circle at 32% 12%, rgba(255, 255, 255, 0.6) 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 32%, rgba(255, 255, 255, 0.7) 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 58%, rgba(255, 255, 255, 0.6) 1px, transparent 1.5px),
+    radial-gradient(circle at 22% 72%, rgba(255, 255, 255, 0.65) 1px, transparent 1.5px),
+    radial-gradient(circle at 58% 82%, rgba(255, 255, 255, 0.7) 1px, transparent 1.5px);
+  animation: twinkle 6s ease-in-out infinite;
+  opacity: 0.65;
+}
+
+/* per-kind accent overrides */
+.kind-clear-day .gradient { --accent: rgba(255, 210, 138, 0.6); }
+.kind-clear-night .gradient { --accent: rgba(120, 140, 200, 0.5); }
+.kind-partly-cloudy .gradient { --accent: rgba(160, 180, 220, 0.4); }
+.kind-cloudy .gradient { --accent: rgba(120, 130, 145, 0.45); }
+.kind-rain .gradient { --accent: rgba(120, 150, 200, 0.55); }
+.kind-snow .gradient { --accent: rgba(220, 230, 240, 0.5); }
+.kind-thunder .gradient { --accent: rgba(95, 95, 130, 0.65); }
+.kind-fog .gradient { --accent: rgba(180, 185, 195, 0.55); }
+.kind-drizzle .gradient { --accent: rgba(150, 170, 200, 0.5); }
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(140vw); }
+}
+
+@keyframes rain {
+  from { background-position: 0 0; }
+  to { background-position: 14px 60px; }
+}
+
+@keyframes snow {
+  from { background-position: 0 0; }
+  to { background-position: 40px 200px; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes flash {
+  0%, 92%, 100% { background-color: rgba(180, 200, 255, 0); }
+  93%, 94% { background-color: rgba(220, 230, 255, 0.18); }
+  95% { background-color: rgba(180, 200, 255, 0); }
+  96%, 97% { background-color: rgba(220, 230, 255, 0.22); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .sun,
+  .cloud,
+  .rain,
+  .snow,
+  .fogBand,
+  .flash,
+  .stars {
+    animation: none !important;
+  }
+}

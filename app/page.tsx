@@ -4,6 +4,9 @@ import { Footer } from "@/components/shell/Footer";
 import { CitySearch } from "@/components/search/CitySearch";
 import { ForecastPanel } from "@/components/forecast/ForecastPanel";
 import { LocationMapMount } from "@/components/map/LocationMapMount";
+import { WeatherBackdrop } from "@/components/background/WeatherBackdrop";
+import { fetchForecast } from "@/lib/weather/forecast";
+import { deriveCurrentEnvironment } from "@/lib/weather/derive";
 import { t } from "@/lib/i18n";
 
 type SearchParams = Promise<{ lat?: string; lon?: string; name?: string }>;
@@ -20,8 +23,11 @@ export default async function Home(props: { searchParams: SearchParams }) {
   const searchParams = await props.searchParams;
   const location = parseLocation(searchParams);
 
+  const backdrop = await pickBackdrop(location);
+
   return (
     <>
+      <WeatherBackdrop kind={backdrop.kind} isNight={backdrop.isNight} />
       <Header />
       <main className="flex flex-1 flex-col">
         <section
@@ -73,6 +79,21 @@ export default async function Home(props: { searchParams: SearchParams }) {
       <Footer />
     </>
   );
+}
+
+async function pickBackdrop(
+  location: { lat: number; lon: number } | null,
+): Promise<{ kind: import("@/lib/weather/icons").WeatherKind; isNight: boolean }> {
+  const nowMs = Date.now();
+  if (!location) {
+    const hour = new Date(nowMs).getHours();
+    return { kind: "partly-cloudy", isNight: hour < 6 || hour >= 18 };
+  }
+  const result = await fetchForecast(location.lat, location.lon);
+  if (!result.ok) {
+    return { kind: "cloudy", isNight: false };
+  }
+  return deriveCurrentEnvironment(result.value.daily, result.value.hourly, nowMs);
 }
 
 function SearchFallback() {
