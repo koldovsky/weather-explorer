@@ -33,8 +33,10 @@ Last updated: 2026-05-12 23:20 (Kyiv)
 ## Prod URL
 
 - **Production**: https://weather-explorer-lemon.vercel.app
+- **GitHub repo**: https://github.com/koldovsky/weather-explorer (private)
 - Deployment dashboard: https://vercel.com/koldovsky1s-projects/weather-explorer
 - First successful deploy: 2026-05-13 (`dpl_CUrLAsSqL517tXgfYDEn1aYm5mv8`)
+- Auto-deploy on `git push origin master`: enabled via Vercel git integration
 
 ## Blockers
 
