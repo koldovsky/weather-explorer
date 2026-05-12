@@ -27,8 +27,12 @@ Last updated: 2026-05-12 23:20 (Kyiv)
 
 ## Next 1-2 tasks
 
-- [ ] Phase 9: Vercel deploy + GitHub Actions CI
-- [ ] Backport workshop journal highlights to slides repo
+- [ ] User-action: `npx vercel login && npx vercel link && npx vercel --prod` (see `docs/deploy.md`)
+- [ ] Backport workshop journal highlights to slides repo (Phase 10)
+
+## Prod URL
+
+`(pending — run `npx vercel --prod` and paste here)`
 
 ## Blockers
 

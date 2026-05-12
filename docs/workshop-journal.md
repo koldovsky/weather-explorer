@@ -440,3 +440,33 @@ Format per entry:
   - The shared-vs-private file boundary is the *interesting* design choice:
     `openspec/specs/` shared (after archive), `docs/current-state.md`
     private (lead reintegrates). Workshop talking point
+
+## 2026-05-12 23:55 (Phase 9 — deploy artifacts)
+
+- Why: ship to the public web; close the demo loop
+- Files:
+  - `.github/workflows/ci.yml` — `npm ci` → lint → typecheck → test →
+    build → `openspec validate --all --strict`. Required on PRs to master
+  - `vercel.json` — `framework: nextjs`, hardening headers
+    (X-Content-Type-Options, Referrer-Policy, Permissions-Policy with
+    geolocation opt-in)
+  - `docs/deploy.md` — two paths to deploy: Vercel CLI and Vercel MCP from
+    inside Cursor. Rollback. Hobby-tier cost notes
+- Verification (all green locally):
+  - `npm run lint` ✓
+  - `npm run typecheck` ✓
+  - `npm test` ✓ 15/15
+  - `npm run build` ✓ (`/` ƒ, `/compare` ƒ, `/_not-found` ○)
+  - `openspec validate --all --strict` ✓ 7/7 specs
+- What requires the user's hand: `npx vercel login && npx vercel link &&
+  npx vercel --prod` — these need interactive SSO. After it returns a URL,
+  paste it into `docs/current-state.md` under "Prod URL"
+- Lessons:
+  - Locking the CI matrix to the same 5 commands we run locally means "if
+    it passes on my machine, it passes in CI" stays true
+  - Setting `npm ci` in CI (not `npm install`) catches lockfile drift early
+  - Adding `openspec validate --all --strict` as a CI gate means a stale
+    archived change blocks the merge — exactly the contract we want
+  - The `Permissions-Policy: geolocation=(self)` header keeps a future
+    geolocation feature opt-in by default — good privacy posture for a
+    demo, easy to widen later
