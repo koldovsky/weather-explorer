@@ -147,3 +147,19 @@ Format per entry:
   - ADRs at this stage are not "decisions written down for legal" — they are
     **search anchors**: a future agent reading PR diffs can grep
     `docs/adr/` and learn intent without re-deriving it
+
+## 2026-05-12 23:07 (Phase 5 — MVP capability plan)
+
+- Why: explicit dependency graph turns "build the MVP" into a queue of small,
+  reviewable units. Without it, the agent invents a structure each session
+- Files:
+  - `docs/mvp-capability-plan.md` — Mermaid graph + capability table + suggested
+    parallel sessions (A: shell+search, B: forecast||map, C: comfort||anim,
+    D opt: compare)
+- Lessons:
+  - 7 capabilities feels right for a workshop: small enough to ship 5-6 in a
+    realistic session, large enough that the graph is non-trivial
+  - Listing "parallelisable with" in the capability table is the bridge into
+    Phase 8 (worktrees) — without it parallelism is hand-wavy
+  - "Stop conditions" section pre-empts the classic agent failure mode of
+    grinding on a stuck step forever
