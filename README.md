@@ -1,3 +1,25 @@
+# Weather Explorer — DOU Day 2026 workshop demo
+
+**Live:** https://weather-explorer-lemon.vercel.app
+**Workshop slides:** https://koldovsky.github.io/2026-dou-day-workshop/
+
+Reference implementation for the **"Надшвидка розробка з AI агентами"** workshop.
+Built as 7 atomic OpenSpec capabilities + the 9-phase process from the slides.
+
+- Start here: [`docs/current-state.md`](docs/current-state.md) — live phase tracker
+- Process journal: [`docs/workshop-journal.md`](docs/workshop-journal.md) — append-only history with lessons
+- Agent contract: [`AGENTS.md`](AGENTS.md)
+- Demo script: [`docs/qa/demo-script.md`](docs/qa/demo-script.md)
+- Deploy guide: [`docs/deploy.md`](docs/deploy.md)
+
+## Stack
+
+Next.js 16 · React 19 · Tailwind 4 · shadcn/ui · Zod · Recharts · Leaflet · Vitest · OpenSpec · Vercel.
+
+Keyless: Open-Meteo (forecast + geocoding), OpenStreetMap tiles.
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

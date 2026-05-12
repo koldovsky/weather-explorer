@@ -458,9 +458,9 @@ Format per entry:
   - `npm test` ✓ 15/15
   - `npm run build` ✓ (`/` ƒ, `/compare` ƒ, `/_not-found` ○)
   - `openspec validate --all --strict` ✓ 7/7 specs
-- What requires the user's hand: `npx vercel login && npx vercel link &&
-  npx vercel --prod` — these need interactive SSO. After it returns a URL,
-  paste it into `docs/current-state.md` under "Prod URL"
+- What required the user's hand: `npx vercel login` (interactive SSO).
+  Everything after that — `link --project weather-explorer --yes --scope ...`
+  and `deploy --prod --yes` — runs unattended in the agent loop
 - Lessons:
   - Locking the CI matrix to the same 5 commands we run locally means "if
     it passes on my machine, it passes in CI" stays true
@@ -470,3 +470,34 @@ Format per entry:
   - The `Permissions-Policy: geolocation=(self)` header keeps a future
     geolocation feature opt-in by default — good privacy posture for a
     demo, easy to widen later
+
+## 2026-05-13 00:11 (Phase 9 — live deploy)
+
+- Production URL: **https://weather-explorer-lemon.vercel.app**
+- Deployment id: `dpl_CUrLAsSqL517tXgfYDEn1aYm5mv8`
+- First fix applied during deploy:
+  - First attempt failed with `npm ci` error
+    `Missing: @emnapi/runtime@1.10.0 from lock file` on Vercel Linux
+  - Root cause: optional platform-specific deps (Linux variants of native
+    bindings) were absent from the lock file because the local `npm install`
+    on Windows skipped them
+  - Fix: `rm -rf node_modules package-lock.json && npm install` to regenerate
+    a lock file that captures *all* platform optional deps. After re-deploy,
+    `npm ci` on Vercel succeeded
+  - Committed as `fix(deps): regenerate package-lock to satisfy npm ci on Vercel`
+- Setup gotcha worth noting in the demo: I initially ran `npx vercel link`
+  from the slides repo (`C:/Projects/dou/2026-dou-day-workshop`) — wrong
+  directory. Cleanup: `rm -rf .vercel` + `npx vercel remove 2026-dou-day-workshop
+  --yes`, then re-link from the demo project
+- Smoke tests on the live URL (curl):
+  - `GET /` → 200, `data-kind="partly-cloudy"`, hero + CTA rendered
+  - `GET /?lat=50.45466&lon=30.5238&name=Kyiv` → 200, Світанок/Захід/Опади/
+    Вітер present
+- Lessons:
+  - Always regenerate the lock file with a clean `npm install` *on the same OS
+    family* as CI before the first deploy. Windows-only optional deps will
+    bite you on Linux otherwise
+  - `--scope` is required when the org/team is not in the local Vercel
+    config; the CLI prints the next-step command verbatim, so just paste it
+  - Running deploy from the *wrong* directory creates a project pointing at
+    that repo (slides). Always pre-check `pwd` before `vercel link`

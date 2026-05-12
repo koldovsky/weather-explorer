@@ -27,12 +27,14 @@ Last updated: 2026-05-12 23:20 (Kyiv)
 
 ## Next 1-2 tasks
 
-- [ ] User-action: `npx vercel login && npx vercel link && npx vercel --prod` (see `docs/deploy.md`)
-- [ ] Backport workshop journal highlights to slides repo (Phase 10)
+- [ ] Take screenshots of the live app for slides (`pages/practice/04-demo-walkthrough.md`)
+- [ ] Add Vercel preview-comments / monitoring dashboard link to slides
 
 ## Prod URL
 
-`(pending — run `npx vercel --prod` and paste here)`
+- **Production**: https://weather-explorer-lemon.vercel.app
+- Deployment dashboard: https://vercel.com/koldovsky1s-projects/weather-explorer
+- First successful deploy: 2026-05-13 (`dpl_CUrLAsSqL517tXgfYDEn1aYm5mv8`)
 
 ## Blockers
 
