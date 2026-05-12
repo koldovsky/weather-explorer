@@ -1,24 +1,17 @@
 # Current State
 
-Last updated: 2026-05-12 23:01 (Kyiv)
+Last updated: 2026-05-12 23:02 (Kyiv)
 
 ## Phase
 
-**Phase 2: AGENTS.md + journals** (in progress)
+**Phase 3: PRD + product-brief** (in progress, almost done)
 
-## Done last session (Phase 0 + 1)
+## Done last session (Phase 0 + 1 + 2 + 3)
 
-- **Phase 0 — Bootstrap (deterministic, no AI):**
-  - `npx create-next-app@latest 2026-dou-day-workshop-project --typescript --app --tailwind --eslint --no-src-dir --import-alias "@/*" --use-npm`
-  - `npx shadcn@latest init -d` (template=next, preset=base-nova, neutral)
-  - `npx @fission-ai/openspec init --tools cursor,claude`
-  - `git init` + first commit `chore: scaffolding`
-- **Phase 1 — MCP + skills + fallow:**
-  - Wrote `.cursor/mcp.json` + `.mcp.json` (context7, chrome-devtools; vercel via Cursor plugin)
-  - Installed Vercel agent-skills (7 packs) into `.agents/skills/`
-  - Installed `JuliusBrussee/caveman` skill family into `.agents/skills/`
-  - `npx fallow@latest --format json > docs/architecture/fallow-baseline.json`
-    (4 files analyzed, 25% dead, maintainability 88.0 — expected for scaffold)
+- **Phase 0 — Bootstrap:** `create-next-app` + `shadcn init -d` + `@fission-ai/openspec init`
+- **Phase 1 — MCP + skills + fallow:** `.cursor/mcp.json`, Vercel agent-skills, caveman, fallow baseline
+- **Phase 2 — AGENTS.md contract:** extended Next 16 default with handoff protocol, import boundaries, DoD, verification gates; `.cursor/rules/project-conventions.mdc`; journal + current-state files
+- **Phase 3 — PRD + brief:** `docs/product-brief.md` (narrative), `docs/prd.md` (FR/NFR/TC/BC IDs for shell, search, forecast, map, comfort, animated-bg, weekend-compare)
 
 ## Stack pinned
 
@@ -26,8 +19,8 @@ Last updated: 2026-05-12 23:01 (Kyiv)
 
 ## Next 1-2 tasks
 
-- [ ] Phase 3: write `docs/prd.md` with FR/NFR/TC/BC IDs for Weather Explorer
-- [ ] Phase 3: write `docs/product-brief.md`
+- [ ] Phase 4: pick a DESIGN.md from getdesign.md → save to root; ADR-001 (choice) + ADR-002 (OSM tiles)
+- [ ] Phase 5: write `docs/mvp-capability-plan.md` with dependency graph
 
 ## Blockers
 

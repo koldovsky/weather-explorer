@@ -94,8 +94,31 @@ Format per entry:
     locations, privacy & cost rules
   - `docs/current-state.md` — live state, "where are we now" memory bank
   - `docs/workshop-journal.md` — this file, append-only history
+  - `.cursor/rules/project-conventions.mdc` — alwaysApply rule with language,
+    TypeScript, import, component, testing conventions
 - Lessons:
   - Keep the BEGIN/END `nextjs-agent-rules` marker block from create-next-app —
     Next.js 16 docs reference it for auto-injection on future upgrades
   - The handoff protocol is the only step that scales to multi-session agentic
     work; without it every new session spends ~30 min re-discovering state
+- Commit: `0eaa4cd feat(phase-2): AGENTS.md contract + journals + .cursor/rules`
+
+## 2026-05-12 23:02 (Phase 3 — PRD + product-brief)
+
+- Why: stable IDs (FR/NFR/TC/BC) are the only mechanism that survives across
+  specs, tests, recordings, and slides. Without them traceability is wishful
+- Files:
+  - `docs/product-brief.md` — narrative, 1-pager: pitch, problem, user, solution
+    shape, why this demo, non-goals, success criteria, stack rationale
+  - `docs/prd.md` — formal requirements:
+    - `FR-SHELL-*`, `FR-SEARCH-*`, `FR-FORECAST-*`, `FR-MAP-*`,
+      `FR-COMFORT-*`, `FR-ANIM-*`, `FR-COMPARE-*`
+    - `NFR-PERF-*`, `NFR-A11Y-*`, `NFR-COST-*`, `NFR-OBS-*`, `NFR-DX-*`, `NFR-I18N-*`
+    - `TC-STACK-*`, `TC-DEPLOY-*`, `TC-DATA-*`, `TC-MAP-*`, `TC-PURE-*`
+    - `BC-PRIVACY-*`, `BC-BRAND-*`, `BC-DEMO-*`
+- Lessons:
+  - Splitting brief vs PRD keeps the human-readable story and the machine-
+    referenceable contract decoupled. Brief is for stakeholders / slide intro;
+    PRD is for specs and tests
+  - Status field (`proposed` / `accepted` / `shipped` / `dropped`) is more
+    useful than a binary checkbox; it survives reorgs of the document
