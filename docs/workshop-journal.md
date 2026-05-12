@@ -163,3 +163,59 @@ Format per entry:
     Phase 8 (worktrees) — without it parallelism is hand-wavy
   - "Stop conditions" section pre-empts the classic agent failure mode of
     grinding on a stuck step forever
+
+## 2026-05-12 23:20 (Phase 6 — first capability: shell + city-search)
+
+- Why: real product surface to host every downstream capability; demonstrates
+  the full OpenSpec lifecycle on the smallest meaningful slice
+- Branch: `2026-05-12-add-shell-and-search`
+- OpenSpec artifacts:
+  - `proposal.md` — problem / solution / scope
+  - `design.md` — layering, decisions, risks
+  - `tasks.md` — 22 checkboxes, all green
+  - `specs/{shell,city-search}/spec.md` — 4 + 4 requirements; validated strict
+- Code shipped:
+  - `lib/weather/schemas.ts` — Zod schema for Open-Meteo geocoding response
+  - `lib/weather/geocoding.ts` — `searchCities()` with `Result<T, E>` discriminated
+    error type; dedupes by `(name, country_code, admin1)` keeping max population
+  - `lib/i18n/{uk,en,index}.ts` — UK-first strings, EN fallback, typed `StringsTable`
+  - `components/shell/{Header,Footer}.tsx` — server components, attribution
+  - `components/search/CitySearch.tsx` — `"use client"`, combobox + listbox a11y
+    semantics, debounced 250 ms, URL-driven via `useSearchParams` + `router.replace`,
+    derived `phase` from snapshot (no `setState` in effect body)
+  - `app/{layout,page}.tsx`, `app/globals.css` — DESIGN.md Linear tokens
+    (`#010102` canvas, `#5e6ad2` primary), Geist sans/mono, dark by default
+- Verification:
+  - `npm run lint` ✓ (1 round of fixes: derived state instead of `setState in effect`)
+  - `npx tsc --noEmit` ✓ (1 round of fixes: widened `StringsTable` type so en.ts
+    can satisfy uk.ts shape)
+  - `npm run build` ✓ — static prerender of `/`
+  - SSR verified via curl: title + hero + placeholder render server-side
+  - Open-Meteo geocoding verified directly via curl: returns Київ/Kyiv with
+    UA admin1 and population for dedupe
+  - `npx @fission-ai/openspec validate --all --strict` ✓ for change + baseline
+- Artifacts:
+  - `docs/qa/recordings/shell-and-search.md` — text-form behavior proof (will
+    be screen recording in later iterations)
+  - `docs/qa/traceability-matrix.md` — 15 rows, FR-SHELL-* and FR-SEARCH-*
+    marked shipped
+- Archive:
+  - Specs copied to `openspec/specs/{shell,city-search}/spec.md` with
+    `## Purpose` + `## Requirements` headings (baseline format differs from
+    change deltas which use `## ADDED Requirements`)
+  - Change folder moved to `openspec/changes/archive/2026-05-12-add-shell-and-search/`
+- Lessons:
+  - OpenSpec `--strict` requires SHALL/MUST in each requirement statement.
+    First validation pass failed on 8 requirements; rewriting added 5 minutes
+  - Baseline spec format (`## Purpose` + `## Requirements`) differs from
+    change spec format (`## ADDED Requirements`). Two-step archive: write
+    baseline files, then move change to `archive/`. Document this in
+    `pages/practice/01-greenfield-process.md` Phase 6 section later
+  - React 19 / Next 16 lint rules are sharper than React 18. `setState`
+    synchronously inside `useEffect` body is now flagged. The fix is to
+    derive state instead — cleaner code anyway
+  - `as const` on an i18n table makes locales incompatible. Define a
+    `StringsTable` type explicitly, then assign each locale to it
+  - Server-rendering a search component requires `<Suspense>` boundary
+    because `useSearchParams` opts the parent route into dynamic rendering
+    unless wrapped
