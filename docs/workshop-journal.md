@@ -324,3 +324,37 @@ Format per entry:
   - Color tones via Tailwind semantic classes (`bg-emerald-500/15` etc.) keep
     DESIGN.md tokens single-source — the badge color is *semantic* (good /
     ok / bad), not a hex literal
+
+## 2026-05-12 23:48 (Phase 6 — capability: animated-bg)
+
+- Why: an "alive" hero. The app should react visually to the forecast
+- Branch: `2026-05-12-add-animated-bg`
+- Files:
+  - `lib/weather/derive.ts` — pure `deriveCurrentEnvironment(daily, hourly,
+    nowMs) → { kind, isNight }`. Picks nearest hourly weather code; falls
+    back to daily; sunrise/sunset bounds with 18:00-06:00 fallback
+  - `lib/weather/derive.test.ts` — 5 Vitest cases (10 total tests in suite)
+  - `components/background/Backdrop.module.css` — keyframes + per-kind
+    accents (sun, moon, clouds, rain, snow, fog, thunder flash, stars) +
+    `prefers-reduced-motion: reduce` short-circuit
+  - `components/background/WeatherBackdrop.tsx` — server component, picks
+    theme + composes layers, `aria-hidden`
+  - `app/page.tsx` — `pickBackdrop(location)` fetches forecast once and
+    feeds both the panel and the backdrop with shared data
+- Verification:
+  - lint / tsc / 10 Vitest tests / build all ✓
+  - SSR data-attrs verified: `data-kind="cloudy" data-night="true"` for
+    Kyiv at 23:42; default `partly-cloudy` for empty home
+- Archive: baseline `openspec/specs/animated-bg/spec.md`; change → archive
+- Lessons:
+  - Pure CSS backdrop is dramatically cheaper than canvas/JS. 0 KB to client
+    bundle. SSR-renders identically to client. Pause-on-reduced-motion via
+    a single `@media` rule
+  - The "share fetched forecast between backdrop and forecast panel" question
+    — currently both call `fetchForecast()`. Next.js dedupes identical fetches
+    within the same render, so this is fine; if we ever pull from different
+    sources we'd lift the fetch to `page.tsx`
+  - `data-kind` + `data-night` attributes make the backdrop trivially
+    testable via curl-grep (covered in `docs/qa/recordings/animated-bg.md`)
+  - For a future polish: bump cloud drift duration on Safari (no
+    will-change support penalty), and add a snow density variant
