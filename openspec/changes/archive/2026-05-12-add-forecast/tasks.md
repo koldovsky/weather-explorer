@@ -1,0 +1,23 @@
+# Tasks — forecast
+
+- [x] Branch `2026-05-12-add-forecast` created
+- [x] Install `recharts`
+- [x] Spec delta drafted (`specs/forecast/spec.md`)
+- [x] Proposal + design.md present
+- [x] Add `DailyForecastSchema`, `HourlyForecastSchema`, `ForecastResponseSchema` to `lib/weather/schemas.ts`
+- [x] Add `fetchForecast(lat, lon, signal?)` to `lib/weather/forecast.ts`
+- [x] Add `lib/weather/icons.ts` — WMO code → emoji + label
+- [x] Add `lib/weather/format.ts` — temperature / date / weekday formatters (UK locale)
+- [x] Create `components/forecast/DayCard.tsx` (server)
+- [x] Create `components/forecast/ForecastGrid.tsx` (server)
+- [x] Create `components/forecast/HourlyChart.tsx` (`"use client"`, Recharts)
+- [x] Create `components/forecast/ForecastPanel.tsx` async server wrapper that fetches and composes
+- [x] Update `app/page.tsx` to render `<ForecastPanel />` when `?lat=&lon=` are present
+- [x] `npm run lint` green
+- [x] `npx tsc --noEmit` green
+- [x] `npm run build` green
+- [x] Browser verify: SSR HTML contains weekday names + hi/lo
+- [x] `npx openspec validate --all --strict` passes
+- [x] Recording note in `docs/qa/recordings/forecast.md`
+- [x] Traceability rows added for FR-FORECAST-*
+- [x] Archived: baseline `openspec/specs/forecast/spec.md`; change → `openspec/changes/archive/`

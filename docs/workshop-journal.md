@@ -219,3 +219,38 @@ Format per entry:
   - Server-rendering a search component requires `<Suspense>` boundary
     because `useSearchParams` opts the parent route into dynamic rendering
     unless wrapped
+
+## 2026-05-12 23:25 (Phase 6 — capability: forecast)
+
+- Why: the first piece of real product value — 7 days of cards + 48-h chart
+- Branch: `2026-05-12-add-forecast`
+- Files:
+  - `lib/weather/schemas.ts` — added `DailyForecastSchema`, `HourlyForecastSchema`, `ForecastResponseSchema`
+  - `lib/weather/forecast.ts` — typed `fetchForecast(lat, lon)` with Next.js
+    `fetch({ next: { revalidate: 1800 } })` cache hint
+  - `lib/weather/icons.ts` — WMO code → emoji + Ukrainian label (pure)
+  - `lib/weather/format.ts` — temperature / weekday / time / wind / percent (Intl-based, pure)
+  - `lib/weather/select-hourly.ts` — pure window selector to extract 48 h "from now" without
+    leaking `Date.now()` into render bodies for downstream consumers
+  - `components/forecast/{DayCard,ForecastGrid}.tsx` — server components
+  - `components/forecast/HourlyChart.tsx` — `"use client"` Recharts AreaChart
+    with DESIGN.md tokens (#828fff stroke, surface-2 tooltip bg)
+  - `components/forecast/ForecastPanel.tsx` — async server wrapper, fetch + compose
+  - `app/page.tsx` — reads `searchParams` (Next 16 awaitable), conditionally renders panel
+- Verification:
+  - `npm run lint` ✓ (1 fix: eslint-disable on `Date.now()` in server component with rationale comment)
+  - `npx tsc --noEmit` ✓ (1 fix: Recharts Tooltip formatter signature)
+  - `npm run build` ✓ — `/` flipped to dynamic (`ƒ`) due to searchParams
+  - SSR verified via curl: 7 Опади/Вітер pairs, Світанок/Захід, 10 weather emojis
+- Archive: baseline `openspec/specs/forecast/spec.md`; change folder → `openspec/changes/archive/`
+- Lessons:
+  - Next 16 `searchParams` is a Promise — must `await` and the page component
+    must be `async`. Lint will catch the missing await
+  - React 19 lint rule `react-hooks/purity` flags `Date.now()` and `new Date()`
+    even in server components. For demo, eslint-disable with rationale is fine;
+    long-term, prefer reading time from a request header
+  - Recharts ResponsiveContainer warns about `width(-1)/height(-1)` on SSR.
+    Cosmetic — first client paint fills correctly. If we want clean logs,
+    dynamic-import the chart with `ssr: false`
+  - Putting WMO icons in a pure module (`lib/weather/icons.ts`) lets us swap
+    emojis for an SVG set later without touching components
