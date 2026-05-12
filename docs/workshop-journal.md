@@ -390,3 +390,26 @@ Format per entry:
   - Linking from home avoids needing an "add city" client UI in MVP; if we
     want that, it becomes its own capability with shadcn `<Command>` and
     persisted state
+
+## 2026-05-12 23:53 (Phase 7 — QA polish)
+
+- Why: harden the "real behavior proof" culture before deploy
+- Files:
+  - `docs/qa/demo-script.md` — 10-step 5-minute walkthrough mapped 1:1 to
+    the slides. Each step says what to do, point at, and say
+  - `.github/PULL_REQUEST_TEMPLATE.md` — required "Real-behavior proof"
+    section, verification gates checklist, traceability fields
+  - `docs/qa/traceability-matrix.md` already covers FR-SHELL/SEARCH/FORECAST
+    /MAP/COMFORT/ANIM/COMPARE + NFR-A11Y/COST + BC-PRIVACY rows
+  - `docs/qa/recordings/*` — one file per capability (shell-and-search,
+    forecast, map, comfort-score, animated-bg, weekend-compare)
+- Verification: nothing changes in the app — these are process artifacts.
+  `openspec validate --all --strict` still ✓ (7/7 specs).
+- Lessons:
+  - The PR template is the gate. If the "Real-behavior proof" section is
+    empty or hand-wavy, the PR doesn't merge. This is the single biggest
+    behavior change vs vibe-coding workflows
+  - The demo script doubles as the slides outline — every "point at" in the
+    script will become a screenshot or short video in `pages/practice/`
+  - Recording files are *text-form proof* on purpose. Screencasts come from
+    Phase 8. Text proofs are diff-able, grep-able, agent-readable

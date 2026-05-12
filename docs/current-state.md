@@ -27,7 +27,6 @@ Last updated: 2026-05-12 23:20 (Kyiv)
 
 ## Next 1-2 tasks
 
-- [ ] Phase 7: `docs/qa/demo-script.md` + finalize traceability-matrix
 - [ ] Phase 8: demonstrate `git worktree` (record screencast for slides)
 - [ ] Phase 9: Vercel deploy + GitHub Actions CI
 
