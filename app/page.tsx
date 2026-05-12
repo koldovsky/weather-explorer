@@ -3,6 +3,7 @@ import { Header } from "@/components/shell/Header";
 import { Footer } from "@/components/shell/Footer";
 import { CitySearch } from "@/components/search/CitySearch";
 import { ForecastPanel } from "@/components/forecast/ForecastPanel";
+import { LocationMapMount } from "@/components/map/LocationMapMount";
 import { t } from "@/lib/i18n";
 
 type SearchParams = Promise<{ lat?: string; lon?: string; name?: string }>;
@@ -52,13 +53,20 @@ export default async function Home(props: { searchParams: SearchParams }) {
             </Suspense>
           </div>
           {location && (
-            <Suspense fallback={<ForecastFallback />}>
-              <ForecastPanel
+            <div className="mt-12 flex flex-col gap-8">
+              <LocationMapMount
                 lat={location.lat}
                 lon={location.lon}
                 name={location.name}
               />
-            </Suspense>
+              <Suspense fallback={<ForecastFallback />}>
+                <ForecastPanel
+                  lat={location.lat}
+                  lon={location.lon}
+                  name={location.name}
+                />
+              </Suspense>
+            </div>
           )}
         </section>
       </main>

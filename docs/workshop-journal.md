@@ -254,3 +254,37 @@ Format per entry:
     dynamic-import the chart with `ssr: false`
   - Putting WMO icons in a pure module (`lib/weather/icons.ts`) lets us swap
     emojis for an SVG set later without touching components
+
+## 2026-05-12 23:35 (Phase 6 — capability: map)
+
+- Why: spatial confirmation + secondary input. OSM = keyless, perfect demo
+- Branch: `2026-05-12-add-map`
+- Files:
+  - `lib/weather/reverse-geocoding.ts` — best-effort `nearestCityName(lat, lon)`
+    (Open-Meteo has no real reverse endpoint; returns coord label for now)
+  - `components/map/LocationMap.client.tsx` — `MapContainer`, OSM `TileLayer`
+    with attribution, `Marker` at active location, `ClickHandler` for nav,
+    `CenterOnLocation` to re-center on URL change
+  - `components/map/LocationMapMount.tsx` — `"use client"` wrapper using
+    `next/dynamic({ ssr: false })` and a matching skeleton fallback
+  - `app/layout.tsx` — `import "leaflet/dist/leaflet.css"`
+  - `app/page.tsx` — render `<LocationMapMount />` above forecast
+  - `components/forecast/ForecastPanel.tsx` — drop `mt-12` (parent owns spacing)
+- Verification:
+  - `npm run lint`, `tsc --noEmit`, `npm run build` ✓
+  - SSR: skeleton renders with `h-[280px] animate-pulse`; no Leaflet code
+    leaks to server HTML (confirms `ssr: false` works)
+  - OSM tile spot check: `tile.openstreetmap.org/10/588/355.png` returns 200
+- Archive: baseline `openspec/specs/map/spec.md`; change → archive
+- Lessons:
+  - `next/dynamic({ ssr: false })` must be called inside a client component
+    (`"use client"` directive on the wrapper). Server components cannot pass
+    `ssr: false` directly
+  - Leaflet's default marker icons need URL overrides for Turbopack. Standard
+    fix: delete `L.Icon.Default.prototype._getIconUrl` and mergeOptions with
+    explicit CDN URLs (1.9.4 pinned)
+  - Using `key={`${lat},${lon}`}` on `MapContainer` sidesteps React 19 strict-
+    mode double-mount weirdness that can leave a ghost map
+  - Open-Meteo has no reverse-geocoding endpoint; for MVP we accept the
+    coordinate string as the `name` after a map click. Future ADR if we need
+    real reverse geocoding
