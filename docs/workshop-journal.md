@@ -122,3 +122,28 @@ Format per entry:
     PRD is for specs and tests
   - Status field (`proposed` / `accepted` / `shipped` / `dropped`) is more
     useful than a binary checkbox; it survives reorgs of the document
+
+## 2026-05-12 23:05 (Phase 4 — DESIGN.md + ADRs)
+
+- Why: one shared aesthetic for every capability; otherwise the demo ends as
+  five mismatched UIs
+- Commands:
+  ```bash
+  npx --yes getdesign@latest add linear.app
+  ```
+- Files:
+  - `DESIGN.md` — Linear-inspired design system, 548 lines (tokens, type,
+    spacing, components, motion) installed by `getdesign` CLI
+  - `docs/adr/0001-design-system-from-getdesign-md.md` — why Linear, why
+    getdesign, alternatives considered (Apple / Vercel / Stripe / scratch)
+  - `docs/adr/0002-osm-tiles-and-attribution.md` — why OSM raw tiles, what the
+    Tile Usage Policy requires, fallback strategy
+- Lessons:
+  - `npx getdesign@latest add <site>` is the cheapest "import a design system"
+    one-liner in the whole industry. The output is large but it's all tokens
+    and patterns, not boilerplate
+  - Pinning DESIGN.md aesthetic **before** any capability ships removes a
+    whole class of bikeshedding from later PRs
+  - ADRs at this stage are not "decisions written down for legal" — they are
+    **search anchors**: a future agent reading PR diffs can grep
+    `docs/adr/` and learn intent without re-deriving it
