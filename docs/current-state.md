@@ -27,8 +27,8 @@ Last updated: 2026-05-12 23:20 (Kyiv)
 
 ## Next 1-2 tasks
 
-- [ ] Phase 6: capability `comfort-score` (pure function + Vitest)
 - [ ] Phase 6: capability `animated-bg` (day/night, rain, clouds; reduced-motion)
+- [ ] Phase 6 (opt.): capability `weekend-compare` (2-3 cities side-by-side)
 
 ## Blockers
 

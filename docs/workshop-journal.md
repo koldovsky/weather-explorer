@@ -288,3 +288,39 @@ Format per entry:
   - Open-Meteo has no reverse-geocoding endpoint; for MVP we accept the
     coordinate string as the `name` after a map click. Future ADR if we need
     real reverse geocoding
+
+## 2026-05-12 23:42 (Phase 6 — capability: comfort-score)
+
+- Why: turn numbers into a verdict; demonstrate test-driven pure-function work
+- Branch: `2026-05-12-add-comfort-score`
+- Files:
+  - `lib/scoring/comfort.ts` — `comfortScore({ tempMaxC, tempMinC,
+    precipProbability, windKmh, weatherCode }) → { value, band, rationale }`
+    using weighted bands (temp 0.45, precip 0.25, wind 0.20, kind 0.10) and
+    a small decision tree for UA rationale (≤ 80 chars, no emojis)
+  - `lib/scoring/comfort.test.ts` — Vitest with 5 cases (warm/cold/borderline
+    /extreme/sampled)
+  - `vitest.config.ts` — node environment, `@/*` alias
+  - `package.json` — `test`, `test:watch`, `typecheck` scripts; added
+    `vitest`, `@vitejs/plugin-react`, `jsdom` to devDeps
+  - `components/forecast/ComfortBadge.tsx` — compact badge per day, full
+    badge for weekend summary, color tones from band (good/ok/bad)
+  - `components/forecast/WeekendSummary.tsx` — Sat+Sun lookup, summarize
+    averages, highlighted card above grid
+  - `components/forecast/DayCard.tsx` — adds badge alongside metrics
+  - `components/forecast/ForecastPanel.tsx` — renders `<WeekendSummary />`
+    above `<ForecastGrid />`
+- Verification:
+  - `npm run lint`, `tsc --noEmit`, `npm test` (5/5), `npm run build` ✓
+  - SSR: curl shows "Вихідні", "Сухо й комфортно", 12 emerald + 4 amber tones
+- Archive: baseline `openspec/specs/comfort-score/spec.md`; change → archive
+- Lessons:
+  - Vitest config with `@/*` alias mirrors `tsconfig.json` — keeps tests
+    readable and consistent with app code
+  - Putting the decision tree in a *separate* function (`rationaleOf`) makes
+    it independently testable later if rationale logic grows
+  - Rounding to integer at the very end (not per band) keeps the weighted
+    average stable; rounding per band can drift the final score by ±2
+  - Color tones via Tailwind semantic classes (`bg-emerald-500/15` etc.) keep
+    DESIGN.md tokens single-source — the badge color is *semantic* (good /
+    ok / bad), not a hex literal

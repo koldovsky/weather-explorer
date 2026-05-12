@@ -3,6 +3,7 @@ import { formatTime } from "@/lib/weather/format";
 import { selectHourlyWindow } from "@/lib/weather/select-hourly";
 import { ForecastGrid } from "./ForecastGrid";
 import { HourlyChart } from "./HourlyChart";
+import { WeekendSummary } from "./WeekendSummary";
 
 const HOURLY_WINDOW = 48;
 
@@ -49,6 +50,7 @@ export async function ForecastPanel({ lat, lon, name }: Props) {
           </p>
         )}
       </header>
+      <WeekendSummary daily={daily} />
       <ForecastGrid daily={daily} />
       <div className="rounded-xl border border-hairline bg-surface-1 px-4 py-5">
         <h3 className="mb-3 text-sm font-medium text-ink-muted">
