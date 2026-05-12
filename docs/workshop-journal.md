@@ -358,3 +358,35 @@ Format per entry:
     testable via curl-grep (covered in `docs/qa/recordings/animated-bg.md`)
   - For a future polish: bump cloud drift duration on Safari (no
     will-change support penalty), and add a snow density variant
+
+## 2026-05-12 23:50 (Phase 6 — capability: weekend-compare)
+
+- Why: side-by-side weekend forecast for 2-3 cities — a planner UX
+- Branch: `2026-05-12-add-weekend-compare`
+- Files:
+  - `lib/compare/parse-cities.ts` — pure URL parser (`?cities=lat,lon,name|...`)
+    with strict bounds checking, caps at 3, drops malformed segments
+  - `lib/compare/parse-cities.test.ts` — Vitest 5 cases
+  - `lib/compare/summarize-weekend.ts` — Sat+Sun indices → comfort avg, temp
+    range, dominant weather kind
+  - `app/compare/page.tsx` — server route, `Promise.all` fan-out, picks
+    "best" by highest comfort
+  - `components/compare/CompareGrid.tsx`, `CompareColumn.tsx`, `CompareEmpty.tsx`
+  - `app/page.tsx` — adds "Порівняти кілька міст" CTA on the empty hero
+- Verification:
+  - 15 Vitest cases ✓ (comfort 5 + derive 5 + parse-cities 5)
+  - lint / tsc / build all ✓
+  - SSR confirmed: 3 city headings, "Найкомфортніше" badge once, malformed
+    segment dropped, empty state with preset CTA
+- Archive: baseline `openspec/specs/weekend-compare/spec.md`; change → archive
+- Lessons:
+  - URL-as-state for compare keeps shareability free. `?cities=` is human-
+    readable and the parser is the single source of truth for what's "valid"
+  - Server `Promise.all` across 3 forecast endpoints completes in ~300-500 ms
+    locally; Next's fetch cache dedupes within the revalidate window
+  - Keeping the "best pick" logic in `page.tsx` (not in the column) lets the
+    column component stay agnostic — easier to reuse on a future "favorites"
+    view
+  - Linking from home avoids needing an "add city" client UI in MVP; if we
+    want that, it becomes its own capability with shadcn `<Command>` and
+    persisted state

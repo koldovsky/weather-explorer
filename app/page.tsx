@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { Header } from "@/components/shell/Header";
 import { Footer } from "@/components/shell/Footer";
@@ -7,6 +8,7 @@ import { LocationMapMount } from "@/components/map/LocationMapMount";
 import { WeatherBackdrop } from "@/components/background/WeatherBackdrop";
 import { fetchForecast } from "@/lib/weather/forecast";
 import { deriveCurrentEnvironment } from "@/lib/weather/derive";
+import { presetCitiesParam } from "@/lib/compare/parse-cities";
 import { t } from "@/lib/i18n";
 
 type SearchParams = Promise<{ lat?: string; lon?: string; name?: string }>;
@@ -45,6 +47,12 @@ export default async function Home(props: { searchParams: SearchParams }) {
               <p className="mt-4 max-w-xl text-balance text-base text-ink-subtle sm:text-lg">
                 {t.heroSubtitle}
               </p>
+              <Link
+                href={`/compare?cities=${presetCitiesParam()}`}
+                className="mt-6 inline-flex items-center gap-1 rounded-full border border-hairline bg-surface-1 px-4 py-1.5 text-sm font-medium text-ink-muted hover:bg-surface-2"
+              >
+                Порівняти кілька міст →
+              </Link>
             </>
           )}
           <div
