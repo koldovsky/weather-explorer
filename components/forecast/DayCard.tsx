@@ -5,6 +5,8 @@ import {
   formatWeekday,
   formatWindKmh,
 } from "@/lib/weather/format";
+import { comfortScore } from "@/lib/scoring/comfort";
+import { ComfortBadge } from "./ComfortBadge";
 
 type Props = {
   iso: string;
@@ -24,6 +26,13 @@ export function DayCard({
   windMaxKmh,
 }: Props) {
   const weather = weatherFromCode(weatherCode);
+  const score = comfortScore({
+    tempMaxC: tempMax,
+    tempMinC: tempMin,
+    precipProbability,
+    windKmh: windMaxKmh,
+    weatherCode,
+  });
 
   return (
     <article className="flex flex-col gap-3 rounded-xl border border-hairline bg-surface-1 px-4 py-4">
@@ -39,6 +48,7 @@ export function DayCard({
           {weather.icon}
         </span>
       </div>
+      <ComfortBadge result={score} compact />
       <div className="flex items-baseline gap-2">
         <span className="text-3xl font-semibold text-ink">
           {formatTemperature(tempMax)}
