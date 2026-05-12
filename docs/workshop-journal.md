@@ -501,3 +501,30 @@ Format per entry:
     config; the CLI prints the next-step command verbatim, so just paste it
   - Running deploy from the *wrong* directory creates a project pointing at
     that repo (slides). Always pre-check `pwd` before `vercel link`
+
+## 2026-05-13 01:17 (Phase 9 — GitHub + auto-deploy)
+
+- Why: close the loop — every `git push` should ship to prod automatically
+- Steps:
+  1. `gh repo create koldovsky/weather-explorer --private --source=. --remote=origin`
+  2. `git push -u origin master` — first CI run kicked in at GitHub Actions
+  3. `npx vercel git connect` — Vercel linked the project to the GitHub repo
+  4. Test push: `docs: add GitHub repo + auto-deploy line to current-state`
+  5. Verified end-to-end:
+     - GitHub Actions: 2/2 runs ✓ green (1m07s and 1m18s)
+     - Vercel: 2 successful deploys (CLI initial + GitHub-triggered)
+     - `weather-explorer-r9gn0b1i3...` Ready in 47s purely from `git push`
+     - Aliased to `weather-explorer-lemon.vercel.app` automatically
+- Lessons:
+  - `gh repo create --source=. --remote=origin` is the one-shot incantation
+    that creates the repo + sets `origin` in one go. No manual `git remote add`
+  - The first push goes through, *but* its companion Vercel auto-deploy
+    only runs if the repo was already connected. Wire `vercel git connect`
+    before the first push next time (or accept the manual CLI deploy as the
+    "deploy zero" event)
+  - Both gates (GitHub Actions + Vercel build) run in parallel — they don't
+    block each other. If a CI gate fails post-merge it doesn't roll back
+    Vercel; this is the moment to add `vercel deploy --prebuilt` after CI
+    if we want strict gating (future improvement)
+  - End state of the demo: 17 todos closed, 7 capabilities shipped, prod
+    URL alive, GitHub repo private, CI green, auto-deploy proven

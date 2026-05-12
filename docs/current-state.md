@@ -29,6 +29,7 @@ Last updated: 2026-05-12 23:20 (Kyiv)
 
 - [ ] Take screenshots of the live app for slides (`pages/practice/04-demo-walkthrough.md`)
 - [ ] Add Vercel preview-comments / monitoring dashboard link to slides
+- [ ] (Optional) Make GitHub Actions CI a *required* check on `master` (Settings → Branches)
 
 ## Prod URL
 
