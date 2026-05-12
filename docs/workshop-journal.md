@@ -413,3 +413,30 @@ Format per entry:
     script will become a screenshot or short video in `pages/practice/`
   - Recording files are *text-form proof* on purpose. Screencasts come from
     Phase 8. Text proofs are diff-able, grep-able, agent-readable
+
+## 2026-05-12 23:56 (Phase 8 — git worktree parallelism)
+
+- Why: prove the workflow that scales to 2+ agents/sessions in parallel
+- What I did (live):
+  1. `git branch demo-worktree-a` + `git branch demo-worktree-b`
+  2. `git worktree add ../proj-worktree-a demo-worktree-a`
+  3. `git worktree add ../proj-worktree-b demo-worktree-b`
+  4. In each worktree: distinct doc-only commit
+  5. Confirmed divergent histories via `git -C <wt> log --oneline`
+  6. Cleaned up: `git worktree remove` + `git branch -D`
+- Files:
+  - `docs/qa/recordings/worktrees.md` — full transcript (commands +
+    outputs), operational notes (node_modules per worktree, dev ports,
+    shared baseline, shared-vs-private files), cleanup commands, fit-for
+  - No source code changed (this is a process artifact)
+- Verification:
+  - Worktrees worked; both branches deleted; `git worktree list` shows only
+    master at the end
+- Lessons:
+  - On Windows, worktrees Just Work in git bash — no symlink hacks needed
+  - `node_modules` per worktree is the only real cost. Either accept it or
+    use `pnpm` content-addressable store to share. On a fast SSD it's a
+    non-issue
+  - The shared-vs-private file boundary is the *interesting* design choice:
+    `openspec/specs/` shared (after archive), `docs/current-state.md`
+    private (lead reintegrates). Workshop talking point
