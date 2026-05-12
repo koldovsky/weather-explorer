@@ -38,7 +38,7 @@ export async function ForecastPanel({ lat, lon, name }: Props) {
   const sunset = daily.sunset[0];
 
   return (
-    <section className="mt-12 flex flex-col gap-8">
+    <section className="flex flex-col gap-8">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-2xl font-semibold tracking-tight text-ink">
           {name}
