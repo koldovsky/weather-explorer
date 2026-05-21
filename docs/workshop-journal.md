@@ -528,3 +528,21 @@ Format per entry:
     if we want strict gating (future improvement)
   - End state of the demo: 17 todos closed, 7 capabilities shipped, prod
     URL alive, GitHub repo private, CI green, auto-deploy proven
+
+## 2026-05-21 11:52 (capability `locale-switcher`)
+
+- Why: public demo URL is international; English-first default with one-click Ukrainian
+- Steps:
+  1. OpenSpec propose + apply `add-locale-switcher`
+  2. Pure resolver in `lib/i18n/locale.ts`; `getStrings(locale)` replaces `t = uk`
+  3. Server resolves locale from cookie → Accept-Language → `en`; `<html lang>` set on SSR
+  4. Header segmented EN/UK switcher writes cookie + `router.refresh()`
+  5. Verified: curl default English, cookie Ukrainian, browser switch + reload persistence
+  6. Archived to `openspec/specs/{shell,locale-switcher}/spec.md`
+- Lessons:
+  - Vitest 4.1.6 fails on this Windows setup (`runner.config` undefined during
+    module eval); pinned to 3.2.4 — all 25 tests green
+  - Client Components under `I18nProvider` in layout avoid prop-drilling strings
+    through every page; Server Components call `getRequestI18n()` directly
+  - OpenSpec CLI rejects change names starting with a digit — folder stays
+    `add-locale-switcher`; branch uses dated convention `2026-05-21-add-locale-switcher`

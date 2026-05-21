@@ -9,7 +9,7 @@ import { WeatherBackdrop } from "@/components/background/WeatherBackdrop";
 import { fetchForecast } from "@/lib/weather/forecast";
 import { deriveCurrentEnvironment } from "@/lib/weather/derive";
 import { presetCitiesParam } from "@/lib/compare/parse-cities";
-import { t } from "@/lib/i18n";
+import { getRequestI18n } from "@/components/i18n/get-request-i18n";
 
 type SearchParams = Promise<{ lat?: string; lon?: string; name?: string }>;
 
@@ -23,6 +23,7 @@ function parseLocation(params: { lat?: string; lon?: string; name?: string }) {
 
 export default async function Home(props: { searchParams: SearchParams }) {
   const searchParams = await props.searchParams;
+  const { strings } = await getRequestI18n();
   const location = parseLocation(searchParams);
 
   const backdrop = await pickBackdrop(location);
@@ -42,16 +43,16 @@ export default async function Home(props: { searchParams: SearchParams }) {
           {!location && (
             <>
               <h1 className="max-w-2xl text-balance text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-                {t.heroTitle}
+                {strings.heroTitle}
               </h1>
               <p className="mt-4 max-w-xl text-balance text-base text-ink-subtle sm:text-lg">
-                {t.heroSubtitle}
+                {strings.heroSubtitle}
               </p>
               <Link
                 href={`/compare?cities=${presetCitiesParam()}`}
                 className="mt-6 inline-flex items-center gap-1 rounded-full border border-hairline bg-surface-1 px-4 py-1.5 text-sm font-medium text-ink-muted hover:bg-surface-2"
               >
-                Порівняти кілька міст →
+                {strings.compareCtaLabel}
               </Link>
             </>
           )}

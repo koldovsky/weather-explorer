@@ -15,7 +15,7 @@ to current-state, journal, PRD, capability plan, specs, ADRs, DESIGN.md.
 
 ## Language
 
-- All product UI strings — Ukrainian first, English as fallback for technical labels
+- All product UI strings — English first, Ukrainian one click away via the header locale switcher
 - Code (identifiers, comments, commit messages, PR titles) — **English**
 - Documentation in `docs/` may be Ukrainian or English; PRD is bilingual where helpful
 
