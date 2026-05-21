@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { searchCities, type Result, type GeoError } from "@/lib/weather/geocoding";
 import type { GeoLocation } from "@/lib/weather/schemas";
-import { t } from "@/lib/i18n";
+import { useStrings } from "@/components/i18n/I18nProvider";
 
 const DEBOUNCE_MS = 250;
 const MIN_QUERY_LEN = 2;
@@ -34,6 +34,7 @@ function derivePhase(
 }
 
 export function CitySearch() {
+  const strings = useStrings();
   const router = useRouter();
   const searchParams = useSearchParams();
   const listboxId = useId();
@@ -125,10 +126,10 @@ export function CitySearch() {
 
   const statusText =
     phase === "loading"
-      ? t.searchLoading
+      ? strings.searchLoading
       : phase === "error"
-        ? t.searchError
-        : t.searchEmpty;
+        ? strings.searchError
+        : strings.searchEmpty;
 
   const showSuggestions = open && suggestions.length > 0;
 
@@ -142,7 +143,7 @@ export function CitySearch() {
         aria-autocomplete="list"
         autoComplete="off"
         spellCheck={false}
-        placeholder={t.searchPlaceholder}
+        placeholder={strings.searchPlaceholder}
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
@@ -161,7 +162,7 @@ export function CitySearch() {
         <ul
           id={listboxId}
           role="listbox"
-          aria-label={t.searchListboxLabel}
+          aria-label={strings.searchListboxLabel}
           className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-hairline bg-surface-2 shadow-xl"
         >
           {suggestions.map((loc, index) => {

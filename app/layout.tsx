@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { I18nProvider } from "@/components/i18n/I18nProvider";
+import { getRequestI18n } from "@/components/i18n/get-request-i18n";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
 
@@ -16,21 +18,25 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Weather Explorer — DOU Day 2026",
   description:
-    "Прогноз погоди для подорожей. Без ключів, без трекерів, побудовано на Next.js 16 і Open-Meteo.",
+    "Weather forecast for short trips. No API keys, no trackers — built on Next.js 16 and Open-Meteo.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { locale, strings } = await getRequestI18n();
+
   return (
     <html
-      lang="uk"
+      lang={locale}
       className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink">
-        {children}
+        <I18nProvider locale={locale} strings={strings}>
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );

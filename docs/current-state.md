@@ -1,29 +1,24 @@
 # Current State
 
-Last updated: 2026-05-12 23:20 (Kyiv)
+Last updated: 2026-05-21 11:52 (Kyiv)
 
 ## Phase
 
-**Phase 6: capability `shell` + `city-search`** (shipped on branch `2026-05-12-add-shell-and-search`)
+**Phase 6+: capability `locale-switcher`** (shipped on branch `2026-05-21-add-locale-switcher`)
 
-## Done last session (Phase 0 + 1 + 2 + 3)
+## Done last session
 
-- **Phase 0 — Bootstrap:** `create-next-app` + `shadcn init -d` + `@fission-ai/openspec init`
-- **Phase 1 — MCP + skills + fallow:** `.cursor/mcp.json`, Vercel agent-skills, caveman, fallow baseline
-- **Phase 2 — AGENTS.md contract:** extended Next 16 default with handoff protocol, import boundaries, DoD, verification gates; `.cursor/rules/project-conventions.mdc`; journal + current-state files
-- **Phase 3 — PRD + brief:** `docs/product-brief.md` (narrative), `docs/prd.md` (FR/NFR/TC/BC IDs for shell, search, forecast, map, comfort, animated-bg, weekend-compare)
-- **Phase 4 — DESIGN.md + ADRs:** `DESIGN.md` (Linear via `npx getdesign add linear.app`, 548 lines), `docs/adr/0001-design-system-from-getdesign-md.md`, `docs/adr/0002-osm-tiles-and-attribution.md`
-- **Phase 5 — MVP capability plan:** `docs/mvp-capability-plan.md` with Mermaid dependency graph, 7 capabilities (shell, city-search, forecast, map, comfort-score, animated-bg, weekend-compare), 4 recommended parallel sessions
-- **Phase 6 (first cap) — shell + city-search:**
-  - OpenSpec change `2026-05-12-add-shell-and-search` (proposal/design/tasks + 2 spec deltas, validated strict)
-  - Code: `lib/i18n/{uk,en,index}.ts`, `lib/weather/{schemas,geocoding}.ts` (Zod + Result type, pure, framework-free), `components/{shell/{Header,Footer},search/CitySearch}.tsx`, `app/{layout,page,globals.css}.tsx` rewritten with DESIGN.md tokens
-  - Verified: lint green, `tsc --noEmit` green, `npm run build` green (Next 16 + Turbopack static prerender), curl `/` shows Ukrainian copy, Open-Meteo geocoding returns Київ/Kyiv results
-  - Archived to `openspec/specs/{shell,city-search}/spec.md`; change folder moved to `openspec/changes/archive/`
-  - Recording: `docs/qa/recordings/shell-and-search.md`; traceability rows added to `docs/qa/traceability-matrix.md`
+- **Capability `locale-switcher`** — English default + EN/UK header switcher with cookie persistence
+  - OpenSpec change `add-locale-switcher` (proposal/design/tasks + 2 spec deltas, validated strict, archived)
+  - Code: `lib/i18n/{locale,index}.ts`, `components/i18n/{I18nProvider,get-request-i18n}.tsx`, `components/shell/LocaleSwitcher.tsx`; Header/Footer/CitySearch/page wired to `getStrings` / `useStrings`
+  - Verified: lint, tsc, test (25/25), build green; browser MCP EN↔UK switch + reload persistence; curl SSR `lang="en"` default and `Cookie: locale=uk` Ukrainian
+  - Recording: `docs/qa/recordings/locale-switcher.md`; traceability rows added
+  - PRD updated: `NFR-I18N-01`, `BC-PRIVACY-03` (locale cookie carve-out)
+  - Vitest pinned to 3.2.4 (4.x runner init bug on this Windows setup)
 
 ## Stack pinned
 
-- Next.js **16.2.6**, React **19.2.4**, Tailwind **4**, shadcn (base-nova), TypeScript 5
+- Next.js **16.2.6**, React **19.2.4**, Tailwind **4**, shadcn (base-nova), TypeScript 5, Vitest **3.2.4**
 
 ## Next 1-2 tasks
 

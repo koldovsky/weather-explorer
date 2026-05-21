@@ -98,7 +98,7 @@ Status values: `proposed` · `accepted` · `shipped` · `dropped`.
 | NFR-COST-01   | Zero paid API keys; all third-party data is keyless or free-tier                                                       | proposed   |
 | NFR-OBS-01    | Console is silent at runtime (no warnings, no errors) on a healthy session                                             | proposed   |
 | NFR-DX-01     | `npm run lint && tsc --noEmit && npm test && npm run build` finish in < 60 s on a clean checkout                       | proposed   |
-| NFR-I18N-01   | Product UI strings centralised in `lib/i18n/uk.ts`; English fallback in `en.ts` (no runtime i18n library in MVP)       | proposed   |
+| NFR-I18N-01   | Product UI strings centralised in `lib/i18n/{uk,en}.ts`; runtime locale resolved server-side via `getStrings(locale)` with EN default; header switcher persists `locale` cookie (no runtime i18n library in MVP) | proposed   |
 
 ## Technical constraints
 
@@ -120,7 +120,7 @@ Status values: `proposed` · `accepted` · `shipped` · `dropped`.
 | -------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- |
 | BC-PRIVACY-01  | No analytics, no third-party trackers, no fingerprinting                                                             | accepted   |
 | BC-PRIVACY-02  | Geolocation only via explicit user action (button "Use my location") — never on page load                            | accepted   |
-| BC-PRIVACY-03  | No cookies set by the application code                                                                               | accepted   |
+| BC-PRIVACY-03  | No cookies set by the application code, except a single first-party `locale` preference cookie containing only `en` or `uk` (no identifiers, no tracking) | accepted   |
 | BC-BRAND-01    | Visual identity follows DESIGN.md (chosen in Phase 4). UI is Ukrainian-first; tone is calm, practical, no exclamation marks | proposed   |
 | BC-BRAND-02    | Footer credits Open-Meteo and OpenStreetMap with hyperlinks                                                          | proposed   |
 | BC-DEMO-01     | The repo and live URL are the workshop's primary artifacts; every requirement is publicly demonstrable               | accepted   |

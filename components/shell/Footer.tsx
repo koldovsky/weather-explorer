@@ -1,10 +1,14 @@
-import { t } from "@/lib/i18n";
+"use client";
 
-export function Footer() {
+import { useStrings } from "@/components/i18n/I18nProvider";
+
+export function Footer(): React.JSX.Element {
+  const strings = useStrings();
+
   return (
     <footer className="mt-auto border-t border-hairline">
       <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-ink-subtle sm:px-6">
-        <span>{t.footerCredits}</span>
+        <span>{strings.footerCredits}</span>
         <div className="flex items-center gap-4">
           <a
             href="https://open-meteo.com/"
@@ -12,7 +16,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="hover:text-ink transition-colors"
           >
-            {t.footerOpenMeteoLabel}
+            {strings.footerOpenMeteoLabel}
           </a>
           <a
             href="https://www.openstreetmap.org/copyright"
@@ -20,7 +24,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="hover:text-ink transition-colors"
           >
-            {t.footerOsmLabel}
+            {strings.footerOsmLabel}
           </a>
         </div>
       </div>
